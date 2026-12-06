@@ -6,7 +6,7 @@ import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { TOPICS, CATS, LANGS } from './topics.mjs'
 import { createClient, searchPages, getSitelinks, getExtracts, getPrev } from './lib/wiki.mjs'
-import { PACK_VERSION, POOL_MAX, SOURCE, buildPacks, cleanExtract, dateStr, dayIndex, difficulty, hash32, poolFromPacks, prunePool, relevance, scoreOf } from './lib/core.mjs'
+import { PACK_VERSION, POOL_MAX, SOURCE, buildPacks, cleanExtract, dateStr, dayIndex, difficulty, hash32, keywords, poolFromPacks, prunePool, relevance, scoreOf } from './lib/core.mjs'
 
 const DEFAULT_BASE = 'https://christiandm90-del.github.io/you-content'
 const OTHER = LANGS.filter((l) => l !== 'it')
@@ -143,7 +143,7 @@ export async function run(opts = {}) {
     const p = final[t.id]; if (!p) continue
     const n = {}; let hIt = ''
     for (const l of LANGS) { const s = write(l, t.id, p[l]); n[l] = p[l].cards.length; if (l === 'it') hIt = hash32(s).toString(16) }
-    topics.push({ id: t.id, cat: t.cat, l: t.l, n, h: hIt })
+    topics.push({ id: t.id, cat: t.cat, l: t.l, n, h: hIt, kw: keywords(t) })
   }
   const newTotal = topics.reduce((a, t) => a + t.n.it, 0)
   const manifest = { v: PACK_VERSION, built, ...SOURCE, langs: LANGS, base: `v${PACK_VERSION}`, cats: CATS.map((c) => ({ id: c.id, l: c.l })), topics }

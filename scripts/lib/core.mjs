@@ -43,6 +43,13 @@ export function relevance(topic, title, extract) {
   return Math.max(byLabel, byMatch)
 }
 
+// Parole chiave dell'argomento (radici), pubblicate nel manifest: l'app le confronta con obiettivi e abitudini dell'utente
+export function keywords(topic) {
+  const out = new Set(stems(topic.l.it).filter((w) => w.length >= 4))
+  for (const phrase of topic.match ?? []) for (const w of stems(phrase)) if (w.length >= 5) out.add(w) // solo termini scelti per la pertinenza, non quelli delle ricerche (troppo generici)
+  return [...out].sort()
+}
+
 // ---------- Importanza e punteggio ----------
 export const importance = (sitelinks) => clamp(Math.log(Math.max(1, sitelinks)) / Math.log(150))
 export const difficulty = (sitelinks) => (sitelinks >= 80 ? 1 : sitelinks >= 40 ? 2 : 3)

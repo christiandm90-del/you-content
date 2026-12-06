@@ -34,7 +34,7 @@ test('prima corsa: pacchetti validi, filtri applicati, traduzioni e quiz', async
   // le lingue mancanti per alcune voci (sitelink assente o pagina inesistente) non rompono nulla; i redirect sono seguiti
   assert.ok(en.cards.some((c) => c.title.endsWith('(redirect)')), 'redirect seguiti')
   assert.ok(fs.existsSync(path.join(out, 'manifest.json')) && fs.existsSync(path.join(out, '.nojekyll')) && fs.existsSync(path.join(out, 'index.html')))
-  assert.ok(r.manifest.topics.every((t) => t.h && t.n.it > 0))
+  assert.ok(r.manifest.topics.every((t) => t.h && t.n.it > 0 && Array.isArray(t.kw) && t.kw.length > 0), 'manifest con parole chiave')
 })
 
 test('da un pool piccolo la raccolta completa lo fa crescere; gli altri argomenti restano uguali', async () => {

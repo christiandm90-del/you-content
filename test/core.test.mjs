@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { cleanExtract, relevance, stems, firstSentence, maskTitle, makeQuiz, poolFromPacks, prunePool, buildPacks, importance, difficulty, scoreOf, cutAt } from '../scripts/lib/core.mjs'
+import { keywords, cleanExtract, relevance, stems, firstSentence, maskTitle, makeQuiz, poolFromPacks, prunePool, buildPacks, importance, difficulty, scoreOf, cutAt } from '../scripts/lib/core.mjs'
 import { TOPICS } from '../scripts/topics.mjs'
 const topic = (id) => TOPICS.find((t) => t.id === id)
 const long = (s) => (s + ' ').repeat(4).trim()
@@ -64,4 +64,14 @@ test('pool: ricostruzione dai pacchetti, potatura e pacchetti per lingua', () =>
   const back = poolFromPacks(packs)
   assert.equal(back.size, 12); assert.equal(back.get('Q3').tr.en.title, 'Title3'); assert.equal(back.get('Q3').s, 3 / 20)
   assert.equal(prunePool(back, 5).size, 5)
+})
+
+test('parole chiave per collegare obiettivi e abitudini agli argomenti', () => {
+  const kw = (id) => keywords(topic(id)), has = (id, word) => kw(id).some((k) => word.startsWith(k))
+  assert.ok(has('public-speaking', 'public speaking') && has('public-speaking', 'oratoria') && has('public-speaking', 'parlare'))
+  assert.ok(has('sonno-e-salute', 'insonnia') && has('sonno-e-salute', 'dormire') && has('sonno-e-salute', 'sonno'))
+  assert.ok(has('arte', 'arte') && has('arte', 'pittura') && !has('arte', 'movimento') && !has('arte', 'partita'), 'arte: ' + kw('arte'))
+  assert.ok(has('finanza-personale', 'risparmio') && has('finanza-personale', 'investimenti'))
+  assert.ok(!has('produttivita', 'personale') && !has('produttivita', 'gestione'), 'niente parole generiche: ' + kw('produttivita'))
+  for (const t of TOPICS) { const k = keywords(t); assert.ok(k.length >= 1 && k.every((w) => w.length >= 4), t.id) }
 })
