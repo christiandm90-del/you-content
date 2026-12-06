@@ -30,7 +30,8 @@ export function createClient({ fetchImpl = globalThis.fetch, concurrency = 3, ga
         return j
       } catch (e) { if (e.fatal) throw e; lastErr = e; await sleep(500 * 2 ** a) }
     }
-    throw lastErr
+    const host = (() => { try { return new URL(url).hostname } catch { return '?' } })()
+    throw new Error(`${lastErr.message} (${host})`)
   })
   return { getJson }
 }
@@ -51,7 +52,7 @@ export async function searchPages(client, seed, offset, limit = 20) {
 export async function getSitelinks(client, qids) {
   const out = new Map()
   for (let i = 0; i < qids.length; i += 50) {
-    const j = await client.getJson(`${WIKIDATA}?` + qs({ action: 'wbgetentities', format: 'json', maxlag: 5, ids: qids.slice(i, i + 50).join('|'), props: 'sitelinks' }))
+    const j = await client.getJson(`${WIKIDATA}?` + qs({ action: 'wbgetentities', format: 'json', ids: qids.slice(i, i + 50).join('|'), props: 'sitelinks' }))
     for (const [qid, e] of Object.entries(j.entities ?? {})) {
       const sl = e?.sitelinks ?? {}, titles = {}
       for (const l of LANGS) if (sl[l + 'wiki']?.title) titles[l] = sl[l + 'wiki'].title
