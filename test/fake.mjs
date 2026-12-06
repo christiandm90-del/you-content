@@ -29,6 +29,7 @@ export function makeFake({ prevDir = null, prevBase = 'https://example.test/page
     }
     const u = new URL(url), g = (k) => u.searchParams.get(k)
     if (u.hostname === 'www.wikidata.org') {
+      if (u.searchParams.has('maxlag')) return res({ error: { code: 'maxlag', info: 'Waiting for a database server: 9 seconds lagged.' } })
       const entities = {}
       for (const qid of g('ids').split('|')) {
         const n = Number(qid.slice(1)), sitelinks = { commonswiki: { site: 'commonswiki', title: 'x' } }
