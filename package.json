@@ -1,0 +1,12 @@
+{
+  "name": "you-content",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Raccolta notturna dei contenuti per la sezione Crescita di You",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test \"test/*.test.mjs\""
+  }
+}
