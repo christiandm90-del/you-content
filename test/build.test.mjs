@@ -102,3 +102,14 @@ test('dopo 30 giorni le card vengono riviste e ritradotte', async () => {
   const it = read(out2, 'it', 'psicologia')
   assert.ok(it.cards.some((c) => c.updated === '2027-01-20'))
 })
+
+test('Wikidata che rifiuta sempre il parametro maxlag non blocca la raccolta (caso reale)', async () => {
+  const f = makeFake(), r = await go(f, tmp('h'), { topics: 'psicologia' })
+  assert.ok(r.ok, JSON.stringify(r.report[0]))
+  assert.ok(!f.log.some((u) => u.includes('wikidata.org') && u.includes('maxlag')), 'nessun maxlag verso Wikidata')
+})
+
+test('un errore di rete indica quale sito non risponde', async () => {
+  const f = makeFake({ prev500: true })
+  await assert.rejects(go(f, tmp('i')), /example\.test/)
+})
