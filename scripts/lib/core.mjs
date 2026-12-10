@@ -2,6 +2,8 @@
 import { LANGS } from '../topics.mjs'
 
 export const PACK_VERSION = 1
+// Generazione dei pacchetti: se cambia, il pool precedente viene scartato e ricostruito (serve quando cambiano i criteri di selezione)
+export const GEN = 2
 export const POOL_MAX = 200
 export const SOURCE = { name: 'Wikipedia', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' }
 
@@ -31,6 +33,18 @@ export function cleanExtract(lang, title, extract, min = 140) {
   return cutAt(ex, 1100)
 }
 
+// ---------- Che tipo di voce è (dalle categorie di Wikipedia) ----------
+// Opere (film, album, serie, romanzi, videogiochi...), squadre e aziende non sono "l'argomento": si scartano. Persone e luoghi si limitano per argomento.
+const WORK = /\b(film|album|singol[oi]|serie televisive|programmi televisivi|miniserie|sitcom|romanz[oi]|racconti|videogiochi|episodi|canzoni|brani musicali|gruppi musicali|discografia|fumetti|manga|anime|opere teatrali|musical|libri|saghe|opere letterarie|cartoni animati|trasmissioni|societa calcistiche|squadre|stagioni|stadi|festival|aziende|marchi|partiti politici|riviste|quotidiani|videogioco)\b/
+const PERSON = /\b(nati|morti) (nel|a|in)\b|persone viventi/
+const PLACE = /\b(comuni|stati|citta|capitali|regioni|province|nazioni|paesi|isole|fiumi|monti|laghi|frazioni|territori|penisole|arcipelaghi|vulcani)\b/
+const LISTS = /\b(liste|elenchi)\b/
+export function catInfo(categories = []) {
+  const t = categories.map((c) => fold(String(c).replace(/^[^:]+:/, '')))
+  const any = (re) => t.some((x) => re.test(x))
+  return { work: any(WORK), person: any(PERSON), place: any(PLACE), list: any(LISTS) }
+}
+
 // ---------- Pertinenza ----------
 const STOP = new Set(['del', 'della', 'delle', 'dei', 'degli', 'dello', 'dell', 'alla', 'alle', 'agli', 'nel', 'nella', 'nelle', 'sul', 'sulla', 'per', 'con', 'una', 'uno', 'gli', 'che', 'come'])
 export const stems = (label) => fold(label).split(/[^a-z0-9]+/).filter((w) => w.length >= 3 && !STOP.has(w)).map((w) => (w.length >= 8 ? w.slice(0, 7) : w.length >= 6 ? w.slice(0, w.length - 1) : w))
@@ -46,7 +60,7 @@ export function relevance(topic, title, extract) {
 // Parole chiave dell'argomento (radici), pubblicate nel manifest: l'app le confronta con obiettivi e abitudini dell'utente
 export function keywords(topic) {
   const out = new Set(stems(topic.l.it).filter((w) => w.length >= 4))
-  for (const phrase of topic.match ?? []) for (const w of stems(phrase)) if (w.length >= 5) out.add(w) // solo termini scelti per la pertinenza, non quelli delle ricerche (troppo generici)
+  for (const phrase of topic.match ?? []) { const w = stems(phrase); if (w.length === 1 && w[0].length >= 5) out.add(w[0]) } // solo parole singole scelte per la pertinenza: le frasi ("gestione del tempo") spezzate sarebbero troppo generiche
   return [...out].sort()
 }
 
@@ -117,7 +131,7 @@ export function buildPacks(topicId, pool, built, day) {
       min: Math.max(1, Math.round(e.tr[lang].text.length / 900)), updated: e.upd,
     }))
     cards.forEach((c) => { const z = makeQuiz(c, cards); if (z) c.quiz = z })
-    packs[lang] = { v: PACK_VERSION, topic: topicId, lang, built, day, ...SOURCE, cards }
+    packs[lang] = { v: PACK_VERSION, gen: GEN, topic: topicId, lang, built, day, ...SOURCE, cards }
   }
   return packs
 }

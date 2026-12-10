@@ -64,7 +64,7 @@ test('corsa notturna normale: le migliori card restano, il pool non supera 200 e
 test('un argomento che fallisce mantiene il pacchetto precedente e blocca la pubblicazione', async () => {
   const f1 = makeFake(), out1 = tmp('c1'); await go(f1, out1)
   const artBefore = fs.readFileSync(path.join(out1, 'v1', 'it', 'arte.json'), 'utf8')
-  const f2 = makeFake({ prevDir: out1, failSearchFor: ['arte', 'artistico', 'pittura'] }), out2 = tmp('c2')
+  const f2 = makeFake({ prevDir: out1, failSearchFor: ['arte'], failHubs: ['arte', 'storia dell', 'pittura', 'scultura', 'rinascimento', 'impressionismo', 'cubismo', 'barocco'] }), out2 = tmp('c2')
   const r = await go(f2, out2, { now: new Date('2026-12-07T03:00:00Z') })
   assert.equal(r.report.find((x) => x.id === 'arte').status, 'errore (tenuto il precedente)')
   assert.equal(fs.readFileSync(path.join(out2, 'v1', 'it', 'arte.json'), 'utf8'), artBefore)
@@ -72,7 +72,7 @@ test('un argomento che fallisce mantiene il pacchetto precedente e blocca la pub
 })
 
 test('se solo alcune ricerche falliscono si prosegue con le altre', async () => {
-  const f = makeFake({ failSearchFor: ['artistico'] }), r = await go(f, tmp('c3'), { topics: 'arte' })
+  const f = makeFake({ failSearchFor: ['procrastin'] }), r = await go(f, tmp('c3'), { topics: 'produttivita' })
   assert.ok(r.ok && r.report[0].searchFailed === 3, JSON.stringify(r.report[0]))
 })
 
@@ -112,4 +112,62 @@ test('Wikidata che rifiuta sempre il parametro maxlag non blocca la raccolta (ca
 test('un errore di rete indica quale sito non risponde', async () => {
   const f = makeFake({ prev500: true })
   await assert.rejects(go(f, tmp('i')), /example\.test/)
+})
+
+// ===== v2: voci madre, filtro per tipo, quota persone, generazione =====
+import { catsOf, kindOfPid } from './fake.mjs'
+const pidOf = (c) => Number(c.id.slice(1))
+
+test('voci madre: entrano, ma opere e luoghi fuori tema no; le persone restano entro la quota', async () => {
+  const f = makeFake(), out = tmp('v2a'), r = await go(f, out, { topics: 'psicologia' })
+  assert.ok(r.ok, JSON.stringify(r.report[0]))
+  const st = r.report[0], it = read(out, 'it', 'psicologia')
+  assert.ok(st.hubsOk >= 4 && st.hubMissing.length === 0 && st.hubRows > 30, JSON.stringify({ ok: st.hubsOk, rows: st.hubRows }))
+  assert.ok(it.cards.some((c) => pidOf(c) >= 200000), 'ci sono card arrivate dalle voci madre')
+  assert.ok(it.cards.every((c) => !['work', 'place'].includes(kindOfPid(pidOf(c)))), 'nessuna opera o luogo: ' + it.cards.filter((c) => ['work', 'place'].includes(kindOfPid(pidOf(c)))).map((c) => c.title).join())
+  assert.ok(st.worksDropped > 0 && st.placesDropped > 0, `scartate ${st.worksDropped} opere, ${st.placesDropped} luoghi`)
+  const persons = it.cards.filter((c) => kindOfPid(pidOf(c)) === 'person').length
+  assert.ok(persons <= Math.ceil(40 * 0.35), `persone ${persons} entro la quota`)
+  // le voci a cui punta la voce madre hanno la precedenza sulla ricerca
+  const hubShare = it.cards.filter((c) => pidOf(c) >= 200000).length / it.cards.length
+  assert.ok(hubShare >= 0.5, 'quota da voci madre ' + hubShare.toFixed(2))
+})
+
+test('categorie oltre la prima risposta (continuazione) vengono lette: nessuna opera sfugge', async () => {
+  const f = makeFake(), out = tmp('v2b'); await go(f, out, { topics: 'psicologia' })
+  assert.ok(f.log.some((u) => u.includes('clcontinue')), 'la risposta a più parti è stata seguita')
+  const it = read(out, 'it', 'psicologia')
+  assert.ok(!it.cards.some((c) => kindOfPid(pidOf(c)) === 'work'), 'tra le voci dopo la decima non ci sono opere')
+})
+
+test('voce madre inesistente: segnalata, il resto procede', async () => {
+  const f = makeFake(), r = await go(f, tmp('v2c'), { topics: 'capitali-del-mondo' })
+  const st = r.report[0]
+  assert.ok(r.ok && st.hubMissing.includes("Capitali dell'Europa") && st.hubsOk >= 1, JSON.stringify({ miss: st.hubMissing, ok: st.hubsOk }))
+})
+
+test('pacchetti di una generazione precedente: il pool vecchio viene scartato e ricostruito', async () => {
+  const f1 = makeFake(), out1 = tmp('v2d1'); await go(f1, out1, { topics: 'psicologia' })
+  for (const l of ['it', 'en', 'fr', 'es']) { const fp = path.join(out1, 'v1', l, 'psicologia.json'), j = JSON.parse(fs.readFileSync(fp, 'utf8')); delete j.gen; fs.writeFileSync(fp, JSON.stringify(j)) }
+  const f2 = makeFake({ prevDir: out1 }), r = await go(f2, tmp('v2d2'), { topics: 'psicologia', now: new Date('2026-12-07T03:00:00Z') })
+  assert.equal(r.report[0].poolBefore, 0, 'pool ripartito da zero')
+  const it = read(r.out, 'it', 'psicologia'); assert.equal(it.gen, 2)
+})
+
+test('privacy, termini ed eliminazione account finiscono nel sito come pagine web', async () => {
+  const f = makeFake(), out = tmp('v2e'); await go(f, out, { topics: 'psicologia' })
+  for (const [file, titolo] of [['privacy.html', 'Informativa sulla privacy'], ['terms.html', 'Termini e condizioni'], ['delete.html', 'Eliminazione dell']]) {
+    const h = fs.readFileSync(path.join(out, file), 'utf8'); assert.ok(h.includes(titolo) && h.includes('<html lang="it">') && h.includes('viewport'), file)
+  }
+  const p = fs.readFileSync(path.join(out, 'privacy.html'), 'utf8')
+  assert.ok(p.includes('Accesso dell&#39;amministratore') || p.includes("Accesso dell'amministratore"), 'dichiara l\'accesso dell\'amministratore')
+  assert.ok(!/<script/i.test(p) && !p.includes('undefined'), 'pagina pulita')
+})
+
+test('argomento senza persone (animali): nessuna persona, nemmeno tra le voci di secondo livello', async () => {
+  const f = makeFake(), out = tmp('v2f'), r = await go(f, out, { topics: 'animali' })
+  assert.ok(r.ok, JSON.stringify(r.report[0]))
+  const it = read(out, 'it', 'animali')
+  assert.equal(it.cards.filter((c) => kindOfPid(pidOf(c)) === 'person').length, 0)
+  assert.ok(it.cards.length >= 30 && r.report[0].hubsOk >= 7, 'secondo livello: ' + r.report[0].hubCandidates + ' candidate')
 })

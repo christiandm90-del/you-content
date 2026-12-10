@@ -68,9 +68,10 @@ test('pool: ricostruzione dai pacchetti, potatura e pacchetti per lingua', () =>
 
 test('parole chiave per collegare obiettivi e abitudini agli argomenti', () => {
   const kw = (id) => keywords(topic(id)), has = (id, word) => kw(id).some((k) => word.startsWith(k))
-  assert.ok(has('public-speaking', 'public speaking') && has('public-speaking', 'oratoria') && has('public-speaking', 'parlare'))
+  assert.ok(has('public-speaking', 'public speaking') && has('public-speaking', 'oratoria') && !has('public-speaking', 'parlare'), 'parlare è troppo generico: ' + kw('public-speaking'))
   assert.ok(has('sonno-e-salute', 'insonnia') && has('sonno-e-salute', 'dormire') && has('sonno-e-salute', 'sonno'))
-  assert.ok(has('arte', 'arte') && has('arte', 'pittura') && !has('arte', 'movimento') && !has('arte', 'partita'), 'arte: ' + kw('arte'))
+  assert.ok(has('arte', 'arte') && !has('arte', 'movimento') && !has('arte', 'partita'), 'arte: ' + kw('arte'))
+  assert.ok(has('psicologia-oscura', 'manipolazione') && has('psicologia-oscura', 'narcisista'), 'psicologia oscura: ' + kw('psicologia-oscura'))
   assert.ok(has('finanza-personale', 'risparmio') && has('finanza-personale', 'investimenti'))
   assert.ok(!has('produttivita', 'personale') && !has('produttivita', 'gestione'), 'niente parole generiche: ' + kw('produttivita'))
   for (const t of TOPICS) { const k = keywords(t); assert.ok(k.length >= 1 && k.every((w) => w.length >= 4), t.id) }

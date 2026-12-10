@@ -1,0 +1,259 @@
+{
+ "updated": "9 dicembre 2026",
+ "version": "1.0",
+ "app": "You",
+ "docs": {
+  "privacy": {
+   "title": "Informativa sulla privacy",
+   "intro": [
+    "Questa informativa spiega quali dati personali tratta l'app You (di seguito \"l'app\"), perché, con chi li condivide e quali diritti hai, ai sensi degli articoli 13 e 14 del Regolamento (UE) 2016/679 (GDPR).",
+    "L'app è un diario personale con sezioni per abitudini, finanze, palestra, studio, obiettivi, agenda e crescita personale. Usa i tuoi dati per farla funzionare, non per fare pubblicità."
+   ],
+   "sections": [
+    {
+     "h": "1. Titolare del trattamento",
+     "p": [
+      "[DA COMPILARE: nome e cognome o ragione sociale del titolare], [DA COMPILARE: indirizzo].",
+      "Contatti per la privacy: christiandm90@gmail.com"
+     ]
+    },
+    {
+     "h": "2. Quali dati trattiamo",
+     "p": [
+      "Raccogliamo solo i dati necessari al funzionamento dell'app:"
+     ],
+     "ul": [
+      "Account: indirizzo e-mail, nome e foto del profilo e identificativo utente, ricevuti da Google quando accedi con Google tramite Firebase Authentication.",
+      "Contenuti che inserisci: abitudini e completamenti, portafogli e movimenti finanziari (importi, categorie, note), schede di allenamento, sessioni e peso corporeo, libri e note di studio, eventi e sveglie dell'agenda, obiettivi.",
+      "Sezione Crescita: argomenti scelti, schede lette, salvate o nascoste, risposte ai quiz, punti esperienza, serie di giorni e preferenze di lettura.",
+      "Piano e consumi: il piano attivo (per esempio Free) e le relative scadenze.",
+      "Dati tecnici: quando l'app contatta servizi di terzi (vedi punto 5), questi vedono il tuo indirizzo IP e informazioni tecniche della richiesta, come ogni servizio internet.",
+      "Dati sul tuo dispositivo: preferenze, copie locali dei contenuti per usare l'app anche senza rete e, se la inserisci, la chiave di un servizio di intelligenza artificiale (resta solo sul dispositivo)."
+     ]
+    },
+    {
+     "h": "3. Dati relativi alla salute e alle finanze",
+     "p": [
+      "Il peso corporeo e gli allenamenti possono rivelare informazioni sulla tua salute, e le finanze sono dati riservati. Li inserisci tu, per tua scelta, e li trattiamo solo per mostrarteli nell'app. Non li usiamo per profilazione né per pubblicità, e non li vendiamo. Puoi cancellarli in qualsiasi momento."
+     ]
+    },
+    {
+     "h": "4. Perché li trattiamo e su quale base",
+     "ul": [
+      "Fornirti l'app e le sue funzioni (esecuzione del contratto, art. 6.1.b GDPR).",
+      "Garantire sicurezza, prevenire abusi e risolvere problemi tecnici (legittimo interesse, art. 6.1.f).",
+      "Adempiere a obblighi di legge, per esempio fiscali relativi agli abbonamenti (art. 6.1.c).",
+      "Funzioni facoltative come le notifiche, l'uso di una tua chiave di intelligenza artificiale e l'inserimento di dati sulla salute (consenso, art. 6.1.a e 9.2.a), che puoi revocare in qualsiasi momento.",
+      "La scelta delle schede mostrate nella sezione Crescita avviene sul tuo dispositivo, in base a ciò che leggi e scegli. Non c'è nessuna decisione automatizzata con effetti legali o significativi su di te."
+     ]
+    },
+    {
+     "h": "5. Con chi condividiamo i dati",
+     "p": [
+      "Non vendiamo i tuoi dati. Per far funzionare l'app ci appoggiamo a questi fornitori:"
+     ],
+     "ul": [
+      "Google (Firebase Authentication e Cloud Firestore): accesso con Google e archiviazione dei tuoi contenuti. I dati sono conservati nei data center di Google; località del database: [DA COMPILARE: regione del database Firestore, per esempio europe-west].",
+      "Google Play: distribuzione dell'app e, quando disponibili, acquisto e gestione degli abbonamenti. Il pagamento è gestito da Google: noi non riceviamo i dati della tua carta.",
+      "Wikimedia Foundation (Wikipedia e Wiktionary): l'app legge dal tuo dispositivo voci e definizioni. Wikimedia riceve il tuo indirizzo IP e la richiesta, per esempio la parola che tocchi nel lettore.",
+      "GitHub (GitHub Pages): da lì l'app scarica i pacchetti di contenuti. GitHub riceve il tuo indirizzo IP.",
+      "YouTube (Google): se i video del feed sono attivi, la ricerca dei video è fatta con il servizio di Google.",
+      "Fornitore di intelligenza artificiale scelto da te (Google, Anthropic o OpenAI): solo se inserisci una tua chiave. I testi che scrivi nell'assistente vengono inviati direttamente dal tuo dispositivo al fornitore, con la tua chiave, senza passare dai nostri server, e sono regolati dai termini di quel fornitore."
+     ]
+    },
+    {
+     "h": "6. Accesso dell'amministratore",
+     "p": [
+      "Per assistenza, sicurezza e manutenzione, l'amministratore del servizio ha la possibilità tecnica di accedere ai dati archiviati. Vi accede solo quando serve a risolvere un problema che segnali o a tutelare la sicurezza del servizio, e non li usa per altri scopi."
+     ]
+    },
+    {
+     "h": "7. Trasferimenti fuori dallo Spazio economico europeo",
+     "p": [
+      "Alcuni fornitori (in particolare Google, GitHub e Wikimedia) possono trattare dati in Paesi extra UE, in particolare negli Stati Uniti. Il trasferimento avviene sulla base delle garanzie previste dal GDPR, come le decisioni di adeguatezza (EU-US Data Privacy Framework) o le clausole contrattuali standard."
+     ]
+    },
+    {
+     "h": "8. Per quanto tempo li conserviamo",
+     "p": [
+      "Conserviamo i tuoi contenuti finché mantieni l'account. Se chiedi la cancellazione, li eliminiamo entro 30 giorni; eventuali copie di sicurezza dei fornitori vengono sovrascritte nei loro cicli ordinari. Possiamo conservare per più tempo solo ciò che la legge impone, per esempio i dati fiscali degli abbonamenti."
+     ]
+    },
+    {
+     "h": "9. I tuoi diritti",
+     "p": [
+      "Puoi in ogni momento chiedere accesso, rettifica, cancellazione, limitazione, portabilità e opposizione al trattamento, e revocare i consensi dati. Nell'app, dalla sezione \"Il tuo spazio\", puoi scaricare tutti i tuoi dati in formato JSON con \"Esporta i miei dati\". Per le altre richieste scrivi a christiandm90@gmail.com. Se ritieni che il trattamento violi la legge, puoi proporre reclamo al Garante per la protezione dei dati personali (www.garanteprivacy.it)."
+     ]
+    },
+    {
+     "h": "10. Come eliminare l'account e i dati",
+     "p": [
+      "Le istruzioni sono nella pagina dedicata all'eliminazione dell'account, raggiungibile anche dal link indicato nella scheda dell'app su Google Play."
+     ]
+    },
+    {
+     "h": "11. Sicurezza",
+     "p": [
+      "I dati viaggiano su connessioni cifrate e le regole di accesso al database consentono a ciascun utente di leggere e modificare solo i propri dati. Nessun sistema è però esente da rischi: non possiamo garantire una sicurezza assoluta."
+     ]
+    },
+    {
+     "h": "12. Età minima",
+     "p": [
+      "L'app non è destinata a chi ha meno di 16 anni. Se scopriamo di aver raccolto dati di una persona più giovane, li cancelliamo."
+     ]
+    },
+    {
+     "h": "13. Modifiche a questa informativa",
+     "p": [
+      "Se cambiamo il modo in cui trattiamo i dati, aggiorneremo questa pagina e la data in alto. Per modifiche rilevanti ti avviseremo nell'app."
+     ]
+    }
+   ]
+  },
+  "terms": {
+   "title": "Termini e condizioni d'uso",
+   "intro": [
+    "Usando l'app You accetti questi termini. Se non li accetti, non usare l'app."
+   ],
+   "sections": [
+    {
+     "h": "1. Chi siamo e cosa offriamo",
+     "p": [
+      "L'app è offerta da [DA COMPILARE: nome e cognome o ragione sociale del titolare], [DA COMPILARE: indirizzo] (\"il Fornitore\"). È uno strumento personale per organizzare abitudini, finanze, allenamenti, studio, obiettivi, agenda e crescita personale, con alcune funzioni gratuite e altre a pagamento."
+     ]
+    },
+    {
+     "h": "2. Requisiti",
+     "p": [
+      "Devi avere almeno 16 anni e un account Google valido. Sei responsabile dell'accesso al tuo account e di ciò che accade tramite esso."
+     ]
+    },
+    {
+     "h": "3. Licenza d'uso",
+     "p": [
+      "Ti concediamo una licenza personale, non esclusiva e non trasferibile per usare l'app sui tuoi dispositivi. Non puoi copiarla, rivenderla, decompilarla o usarla per fini illeciti, né aggirare i limiti dei piani."
+     ]
+    },
+    {
+     "h": "4. Piani e abbonamenti",
+     "p": [
+      "L'app ha un piano gratuito (Free) e piani a pagamento con funzioni e limiti diversi, indicati nell'app al momento dell'acquisto. Gli abbonamenti, quando disponibili, si acquistano tramite Google Play e seguono le sue regole su rinnovo automatico, disdetta, prova gratuita e rimborsi. Puoi disdire in qualsiasi momento dalle impostazioni di Google Play; la disdetta vale dal rinnovo successivo. Possiamo modificare funzioni, limiti e prezzi dei piani, con preavviso per chi ha già un abbonamento attivo. I diritti previsti dalla legge a favore dei consumatori restano invariati."
+     ]
+    },
+    {
+     "h": "5. I tuoi contenuti",
+     "p": [
+      "I dati che inserisci restano tuoi. Ci autorizzi a conservarli e trattarli solo per far funzionare l'app per te, come descritto nell'informativa sulla privacy. Sei responsabile di ciò che inserisci e devi avere il diritto di inserirlo."
+     ]
+    },
+    {
+     "h": "6. Contenuti di terze parti",
+     "p": [
+      "Le schede della sezione Crescita e i significati delle parole usano testi e immagini di Wikipedia e Wiktionary, disponibili con licenza Creative Commons Attribuzione-Condividi allo stesso modo 4.0 (CC BY-SA 4.0): gli autori e la cronologia sono nella pagina originale, a cui ogni scheda rinvia. Le immagini possono avere licenze proprie. I video provengono da YouTube e sono soggetti ai suoi termini. Non siamo gli autori di questi contenuti e non ne garantiamo l'esattezza."
+     ]
+    },
+    {
+     "h": "7. Funzioni di intelligenza artificiale",
+     "p": [
+      "Alcune funzioni possono usare servizi di intelligenza artificiale di terzi con una chiave che inserisci tu. Sei tu a rispondere dei costi e del rispetto dei termini del fornitore. Le risposte sono generate automaticamente, possono essere inesatte o incomplete e vanno verificate prima di affidarvici."
+     ]
+    },
+    {
+     "h": "8. Avvertenze importanti",
+     "p": [
+      "L'app è uno strumento informativo e di organizzazione personale, non una consulenza professionale:"
+     ],
+     "ul": [
+      "Salute, allenamento, alimentazione e sonno: non sostituiscono il parere di un medico o di un professionista sanitario.",
+      "Finanze: la sezione Finanze registra ciò che inserisci e non fornisce consulenza finanziaria o fiscale.",
+      "Diritto e leggi: i contenuti sono informativi e possono non essere aggiornati; non sono un parere legale.",
+      "Psicologia e relazioni: i contenuti sono divulgativi e non sono una diagnosi né una terapia. In caso di disagio rivolgiti a un professionista."
+     ]
+    },
+    {
+     "h": "9. Uso corretto",
+     "p": [
+      "Non devi usare l'app per violare la legge o diritti altrui, tentare di accedere ai dati di altri utenti, sovraccaricare o danneggiare il servizio, o estrarne in modo automatico i contenuti."
+     ]
+    },
+    {
+     "h": "10. Disponibilità e modifiche del servizio",
+     "p": [
+      "Facciamo il possibile perché l'app funzioni bene, ma non possiamo garantire un servizio senza interruzioni o errori. Possiamo aggiornare, modificare o sospendere funzioni, con un preavviso ragionevole quando incidono in modo significativo su di te."
+     ]
+    },
+    {
+     "h": "11. Sospensione e chiusura",
+     "p": [
+      "Puoi smettere di usare l'app e chiedere la cancellazione dell'account in qualsiasi momento. Possiamo sospendere o chiudere un account che violi questi termini, dopo averti avvisato quando possibile."
+     ]
+    },
+    {
+     "h": "12. Limitazione di responsabilità",
+     "p": [
+      "Nei limiti consentiti dalla legge, il Fornitore non risponde di danni indiretti o della perdita di dati dovuta a cause fuori dal suo controllo. Ti consigliamo di scaricare ogni tanto i tuoi dati con \"Esporta i miei dati\". Nulla in questi termini esclude o limita le responsabilità che la legge non permette di escludere, né i diritti inderogabili dei consumatori."
+     ]
+    },
+    {
+     "h": "13. Proprietà intellettuale",
+     "p": [
+      "L'app, il suo codice, la grafica e il nome appartengono al Fornitore o ai suoi licenzianti. Restano salvi i diritti dei terzi sui contenuti indicati al punto 6."
+     ]
+    },
+    {
+     "h": "14. Legge applicabile e foro",
+     "p": [
+      "Questi termini sono regolati dalla legge italiana. Se sei un consumatore, restano ferme le norme imperative a tuo favore e il foro del luogo in cui risiedi o hai domicilio."
+     ]
+    },
+    {
+     "h": "15. Modifiche ai termini",
+     "p": [
+      "Possiamo aggiornare questi termini. Pubblicheremo la nuova versione con la data di aggiornamento e, per modifiche rilevanti, ti avviseremo nell'app. Continuando a usare l'app dopo l'aggiornamento accetti la nuova versione."
+     ]
+    },
+    {
+     "h": "16. Contatti",
+     "p": [
+      "Per domande scrivi a christiandm90@gmail.com."
+     ]
+    }
+   ]
+  },
+  "deletion": {
+   "title": "Eliminazione dell'account e dei dati",
+   "intro": [
+    "Puoi chiedere in qualsiasi momento di eliminare il tuo account You e i dati collegati."
+   ],
+   "sections": [
+    {
+     "h": "Come richiederla",
+     "p": [
+      "Scrivi a christiandm90@gmail.com dall'indirizzo e-mail che usi per accedere all'app, con oggetto \"Eliminazione account You\". Possiamo chiederti di confermare l'identità. Elaboriamo la richiesta entro 30 giorni."
+     ]
+    },
+    {
+     "h": "Cosa viene eliminato",
+     "ul": [
+      "Il tuo account di accesso.",
+      "Tutti i contenuti archiviati: abitudini, finanze, allenamenti, libri e note di studio, eventi, obiettivi, preferenze e progressi della sezione Crescita, piano e consumi.",
+      "I dati salvati sul dispositivo si eliminano disinstallando l'app o cancellando i dati dell'app dalle impostazioni del telefono."
+     ]
+    },
+    {
+     "h": "Cosa può essere conservato",
+     "p": [
+      "Solo ciò che la legge ci obbliga a conservare, per esempio i dati fiscali di eventuali abbonamenti, per il tempo previsto. Le copie di sicurezza dei fornitori vengono sovrascritte nei loro cicli ordinari."
+     ]
+    },
+    {
+     "h": "Prima di eliminare",
+     "p": [
+      "Nell'app, dalla sezione \"Il tuo spazio\", puoi scaricare tutti i tuoi dati con \"Esporta i miei dati\". Se hai un abbonamento a pagamento, disdicilo dalle impostazioni di Google Play: eliminare l'account non lo annulla automaticamente."
+     ]
+    }
+   ]
+  }
+ }
+}
